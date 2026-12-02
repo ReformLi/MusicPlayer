@@ -61,7 +61,15 @@ class SongsFragment : Fragment() {
             val bundle = Bundle().apply {
                 putStringArrayList("folderUris", arrayListOf(uri.toString()))
             }
-            findNavController().navigate(R.id.scanResultFragment, bundle)
+            findNavController().navigate(
+                R.id.scanResultFragment, bundle,
+                androidx.navigation.NavOptions.Builder()
+                    .setEnterAnim(R.anim.slide_in_right)
+                    .setExitAnim(R.anim.slide_out_left)
+                    .setPopEnterAnim(R.anim.slide_in_left)
+                    .setPopExitAnim(R.anim.slide_out_right)
+                    .build()
+            )
         }
     }
 
@@ -79,7 +87,15 @@ class SongsFragment : Fragment() {
         when (item.itemId) {
             R.id.action_scan_all -> {
                 val bundle = Bundle().apply { putBoolean("scanAll", true) }
-                findNavController().navigate(R.id.scanResultFragment, bundle)
+                findNavController().navigate(
+                    R.id.scanResultFragment, bundle,
+                    androidx.navigation.NavOptions.Builder()
+                        .setEnterAnim(R.anim.slide_in_right)
+                        .setExitAnim(R.anim.slide_out_left)
+                        .setPopEnterAnim(R.anim.slide_in_left)
+                        .setPopExitAnim(R.anim.slide_out_right)
+                        .build()
+                )
                 return true
             }
             R.id.action_scan_custom -> {

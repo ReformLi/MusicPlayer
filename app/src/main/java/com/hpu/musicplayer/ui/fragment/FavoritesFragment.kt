@@ -52,7 +52,15 @@ class FavoritesFragment : Fragment() {
                 // 用 playOrResume：同一首歌处于暂停时恢复续播，而不是从头重播（与主页行为一致）
                 playerViewModel.playOrResume(song)
                 val bundle = Bundle().apply { putLong("songId", song.id) }
-                findNavController().navigate(R.id.playerFragment, bundle)
+                findNavController().navigate(
+                    R.id.playerFragment, bundle,
+                    androidx.navigation.NavOptions.Builder()
+                        .setEnterAnim(R.anim.slide_in_right)
+                        .setExitAnim(R.anim.slide_out_left)
+                        .setPopEnterAnim(R.anim.slide_in_left)
+                        .setPopExitAnim(R.anim.slide_out_right)
+                        .build()
+                )
             },
             onDeleteClick = { song -> removeFavorite(song) },  // 实际不会触发，但必须传
             onInfoClick = { song -> showSongInfo(song) },

@@ -12,7 +12,11 @@
         tools:layout="@layout/fragment_songs">
         <action
             android:id="@+id/action_songsFragment_to_playerFragment"
-            app:destination="@id/playerFragment" />
+            app:destination="@id/playerFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
     </fragment>
 
     <fragment
@@ -24,7 +28,11 @@
             app:argType="long" />
         <action
             android:id="@+id/action_playerFragment_to_fullscreenLyricsFragment"
-            app:destination="@id/fullscreenLyricsFragment" />
+            app:destination="@id/fullscreenLyricsFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
     </fragment>
 
     <fragment
