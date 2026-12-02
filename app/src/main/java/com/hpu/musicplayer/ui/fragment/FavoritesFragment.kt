@@ -6,12 +6,12 @@ import android.text.TextWatcher
 import android.view.*
 import android.widget.EditText
 import android.widget.ImageView
-import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.hpu.musicplayer.R
 import com.hpu.musicplayer.data.Song
 import com.hpu.musicplayer.databinding.FragmentSongsBinding
@@ -205,7 +205,8 @@ class FavoritesFragment : Fragment() {
             append("时长: ${formatDuration(song.duration)}\n")
             append("路径: ${song.path}")
         }
-        AlertDialog.Builder(requireContext())
+        MaterialAlertDialogBuilder(requireContext())
+            .setIcon(R.drawable.ic_info)
             .setTitle("歌曲信息")
             .setMessage(message)
             .setPositiveButton("确定", null)

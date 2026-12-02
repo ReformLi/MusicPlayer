@@ -26,6 +26,23 @@
         <item name="colorSurfaceVariant">@color/dark_surface_variant</item>
         <item name="colorOnSurfaceVariant">@color/dark_text_secondary</item>
 
+        <!-- Surface 容器色阶（Material 3 令牌）：缺失会回落 Material 基线冷紫/中性灰 -->
+        <item name="colorSurfaceContainerLowest">@color/dark_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/dark_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/dark_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/dark_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/dark_surface_container_highest</item>
+        <item name="colorSurfaceBright">@color/dark_surface_bright</item>
+        <item name="colorSurfaceDim">@color/dark_surface_dim</item>
+        <item name="colorSurfaceInverse">@color/dark_surface_inverse</item>
+        <item name="colorOnSurfaceInverse">@color/dark_on_surface_inverse</item>
+
+        <!-- Tertiary: 鼠尾草绿提亮 -->
+        <item name="colorTertiary">@color/dark_tertiary_sage</item>
+        <item name="colorOnTertiary">#10301F</item>
+        <item name="colorTertiaryContainer">@color/dark_tertiary_container_sage</item>
+        <item name="colorOnTertiaryContainer">@color/dark_on_tertiary_container_sage</item>
+
         <!-- Error -->
         <item name="colorError">#EF9A9A</item>
         <item name="colorOnError">#4A1010</item>
@@ -72,5 +89,18 @@
         <item name="textAppearanceLabelLarge">@style/TextAppearance.HpuMusicPlayer.LabelLarge</item>
         <item name="textAppearanceLabelMedium">@style/TextAppearance.HpuMusicPlayer.LabelMedium</item>
         <item name="textAppearanceLabelSmall">@style/TextAppearance.HpuMusicPlayer.LabelSmall</item>
+
+        <!-- ============ 统一弹框底座（与浅色主题保持一致） ============ -->
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.HpuMusicPlayer.MaterialAlertDialog</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.HpuMusicPlayer.Dialog.Alert</item>
+        <item name="android:alertDialogTheme">@style/ThemeOverlay.HpuMusicPlayer.Dialog.Alert</item>
+
+        <!-- 弹出菜单容器 -->
+        <item name="popupMenuBackground">@drawable/bg_popup_menu</item>
+
+        <!-- 统一轻提示（Snackbar）样式 -->
+        <item name="snackbarStyle">@style/Widget.HpuMusicPlayer.Snackbar</item>
+        <item name="snackbarTextViewStyle">@style/Widget.HpuMusicPlayer.Snackbar.TextView</item>
+        <item name="snackbarButtonStyle">@style/Widget.HpuMusicPlayer.Snackbar.Button</item>
     </style>
 </resources>

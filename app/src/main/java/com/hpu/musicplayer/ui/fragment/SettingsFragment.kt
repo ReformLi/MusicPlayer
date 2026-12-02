@@ -2,7 +2,6 @@ package com.hpu.musicplayer.ui.fragment
 
 import android.Manifest
 import android.annotation.SuppressLint
-import android.app.AlertDialog
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
@@ -16,6 +15,7 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.hpu.musicplayer.R
 import com.hpu.musicplayer.data.AppDatabase
 import com.hpu.musicplayer.data.PlaybackStateEntity
@@ -30,6 +30,7 @@ import com.hpu.musicplayer.utils.CoverMigration
 import com.hpu.musicplayer.utils.SettingsPreferences
 import com.hpu.musicplayer.utils.ThemeChangeManager
 import com.hpu.musicplayer.utils.ThemeHelper
+import com.hpu.musicplayer.utils.UiFeedback
 import com.hpu.musicplayer.viewmodel.PlayerViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -53,7 +54,7 @@ class SettingsFragment : Fragment() {
         } else {
             // 用户拒绝，回弹开关并提示
             binding.switchNotificationControl.isChecked = false
-            Toast.makeText(requireContext(), "需要通知权限才能启用控制", Toast.LENGTH_SHORT).show()
+            UiFeedback.show(requireContext(), "需要通知权限才能启用控制")
         }
     }
 
@@ -80,7 +81,8 @@ class SettingsFragment : Fragment() {
         }
 
         binding.layoutResetLibrary.setOnClickListener {
-            AlertDialog.Builder(requireContext())
+            MaterialAlertDialogBuilder(requireContext())
+                .setIcon(R.drawable.ic_delete)
                 .setTitle("重置歌曲库")
                 .setMessage("确定要删除所有歌曲数据吗？这将清空本地歌曲库和播放历史，你需要重新扫描添加歌曲。")
                 .setPositiveButton("确定") { _, _ -> resetLibrary() }
@@ -153,14 +155,14 @@ class SettingsFragment : Fragment() {
     // 启用通知的具体逻辑（仅保存偏好，不再控制服务）
     private fun enableNotification() {
         SettingsPreferences.setNotificationControlEnabled(requireContext(), true)
-        Toast.makeText(requireContext(), "通知偏好已保存（新版本中通知始终显示）", Toast.LENGTH_SHORT).show()
+        UiFeedback.show(requireContext(), "通知偏好已保存（新版本中通知始终显示）")
         // 可选：刷新一下通知（新版自动管理，无需手动调用）
     }
 
     // 禁用通知的具体逻辑（仅保存偏好）
     private fun disableNotification() {
         SettingsPreferences.setNotificationControlEnabled(requireContext(), false)
-        Toast.makeText(requireContext(), "通知偏好已保存（通知仍会显示，请关闭系统通知权限以彻底隐藏）", Toast.LENGTH_SHORT).show()
+        UiFeedback.show(requireContext(), "通知偏好已保存（通知仍会显示，请关闭系统通知权限以彻底隐藏）")
     }
 
     private fun setupThemeSwitch() {
@@ -204,7 +206,8 @@ class SettingsFragment : Fragment() {
             else -> 0
         }
 
-        AlertDialog.Builder(requireContext())
+        MaterialAlertDialogBuilder(requireContext())
+            .setIcon(R.drawable.ic_palette)
             .setTitle(R.string.select_theme)
             .setSingleChoiceItems(themes, currentIndex) { dialog, which ->
                 val themeMode = when (which) {
@@ -221,7 +224,7 @@ class SettingsFragment : Fragment() {
 
                     applyThemeAndRecreate(themeMode)
                 } else {
-                    Toast.makeText(requireContext(), R.string.invalid_theme, Toast.LENGTH_SHORT).show()
+                    UiFeedback.show(requireContext(), R.string.invalid_theme)
                 }
 
                 dialog.dismiss()
@@ -237,7 +240,7 @@ class SettingsFragment : Fragment() {
         // 应用主题模式到应用委托
         ThemeHelper.applyThemeMode(themeMode)
 
-        Toast.makeText(requireContext(), R.string.theme_changed, Toast.LENGTH_SHORT).show()
+        UiFeedback.show(requireContext(), R.string.theme_changed)
 
         // 立即更新UI文本显示
         updateThemeSwitchText()
@@ -275,7 +278,7 @@ class SettingsFragment : Fragment() {
             val intent = Intent(requireContext(), MusicService::class.java)
             requireContext().startService(intent)
 
-            Toast.makeText(requireContext(), "歌曲库已重置，请重新扫描歌曲", Toast.LENGTH_LONG).show()
+            UiFeedback.show(requireContext(), "歌曲库已重置，请重新扫描歌曲", Toast.LENGTH_LONG)
         }
     }
 
@@ -286,7 +289,8 @@ class SettingsFragment : Fragment() {
     }
 
     private fun showExitConfirmationDialog() {
-        AlertDialog.Builder(requireContext())
+        MaterialAlertDialogBuilder(requireContext())
+            .setIcon(R.drawable.ic_logout)
             .setTitle("退出应用")
             .setMessage("确定要退出应用吗？")
             .setPositiveButton("确定") { _, _ -> exitApp() }

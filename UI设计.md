@@ -505,10 +505,16 @@
 - [ ] `mini_player.xml` — 68dp 高 + 20dp 圆角 + 4dp elevation + 0.5dp 描边 + 顶部进度线
 
 ### 阶段 4：弹窗样式
-- [ ] `dialog_song_info.xml` — 24dp 圆角 + 4dp elevation + 24dp 内边距 + 分隔线
-- [ ] `dialog_cache_management.xml` — 同上
-- [ ] 播放队列弹窗 — 同上
-- [ ] 弹窗按钮统一 24dp 全圆角
+- [x] `dialog_song_info.xml` — 24dp 圆角 + 4dp elevation + 24dp 内边距 + 分隔线
+- [x] `dialog_cache_management.xml` — 同上
+- [x] 播放队列弹窗 — 同上（头部统一为 32dp 图标 + TitleLarge 标题 + 0.5dp 分隔线）
+- [x] 排行榜弹窗 — 同上
+- [x] 弹窗按钮统一 24dp 全圆角
+- [x] 统一弹窗底座（`ThemeOverlay.HpuMusicPlayer.MaterialAlertDialog` / `.Dialog.Alert`）：
+      容器 `colorSurface` + 24dp 圆角 + 4dp elevation + 0.5 遮罩 + scale_in/scale_and_fade_out 动效
+- [x] 全部 AlertDialog 调用点迁移到 `MaterialAlertDialogBuilder`（移除平台/AppCompat 两套实现）
+- [x] 补齐 M3 `colorSurfaceContainer*` 令牌（消除 Material 基线紫色污染）
+- [x] 弹出菜单 / 轻提示统一为暖色卡片（surface + 12dp 圆角 + 0.5dp 描边）
 
 ### 阶段 5：播放页 & 列表微调
 - [ ] `fragment_player.xml` — 封面圆角 20dp，elevation 4dp

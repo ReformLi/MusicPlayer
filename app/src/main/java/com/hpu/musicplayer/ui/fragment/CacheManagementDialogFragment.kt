@@ -6,7 +6,6 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.fragment.app.DialogFragment
 import androidx.lifecycle.lifecycleScope
 import com.hpu.musicplayer.R
@@ -15,6 +14,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import com.hpu.musicplayer.utils.UiFeedback
 
 class CacheManagementDialogFragment : DialogFragment() {
 
@@ -64,7 +64,7 @@ class CacheManagementDialogFragment : DialogFragment() {
                 // 异步回来时弹窗可能已关闭，判空防 NPE
                 _binding?.tvCacheSize?.text = "封面缓存大小: $newSize"
                 if (isAdded) {
-                    Toast.makeText(appContext, "扫描封面缓存已清除", Toast.LENGTH_SHORT).show()
+                    UiFeedback.show(appContext, "扫描封面缓存已清除")
                 }
             }
         }

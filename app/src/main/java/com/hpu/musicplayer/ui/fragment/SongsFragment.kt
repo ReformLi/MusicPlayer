@@ -9,7 +9,6 @@ import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AlertDialog
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
@@ -22,6 +21,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.hpu.musicplayer.R
 import com.hpu.musicplayer.data.AppDatabase
 import com.hpu.musicplayer.data.Song
@@ -323,7 +323,8 @@ class SongsFragment : Fragment() {
     }
 
     private fun deleteSong(song: Song) {
-        AlertDialog.Builder(requireContext())
+        MaterialAlertDialogBuilder(requireContext())
+            .setIcon(R.drawable.ic_delete)
             .setTitle("删除歌曲")
             .setMessage("确定要删除 ${song.title} 吗？")
             .setPositiveButton("删除") { _, _ ->
@@ -348,7 +349,8 @@ class SongsFragment : Fragment() {
             append("时长: ${formatDuration(song.duration)}\n")
             append("路径: ${song.path}")
         }
-        AlertDialog.Builder(requireContext())
+        MaterialAlertDialogBuilder(requireContext())
+            .setIcon(R.drawable.ic_info)
             .setTitle("歌曲信息")
             .setMessage(message)
             .setPositiveButton("确定", null)

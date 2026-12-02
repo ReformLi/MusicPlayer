@@ -6,7 +6,6 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.core.view.MenuProvider
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
@@ -22,6 +21,7 @@ import com.hpu.musicplayer.databinding.ItemScanFolderBinding
 import com.hpu.musicplayer.utils.AudioTranscoder
 import com.hpu.musicplayer.utils.CoverMigration
 import com.hpu.musicplayer.utils.ScanManager
+import com.hpu.musicplayer.utils.UiFeedback
 import com.hpu.musicplayer.viewmodel.PlayerViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -142,7 +142,7 @@ class ScanResultFragment : Fragment() {
                 updateSelectAllButton()
             } catch (e: Exception) {
                 if (_binding == null) return@launch
-                Toast.makeText(requireContext(), "扫描失败: ${e.message}", Toast.LENGTH_SHORT).show()
+                UiFeedback.show(requireContext(), "扫描失败: ${e.message}")
             } finally {
                 if (_binding != null) {
                     binding.loadingContainer.visibility = View.GONE
@@ -153,7 +153,7 @@ class ScanResultFragment : Fragment() {
 
         binding.btnAddSelected.setOnClickListener {
             if (selectedFolders.isEmpty()) {
-                Toast.makeText(requireContext(), "请至少选择一个目录", Toast.LENGTH_SHORT).show()
+                UiFeedback.show(requireContext(), "请至少选择一个目录")
                 return@setOnClickListener
             }
             val selectedSongs = mutableListOf<Song>()
@@ -224,7 +224,7 @@ class ScanResultFragment : Fragment() {
                     msg += "，清理 ${removedCount} 首已删除文件"
                 }
                 withContext(Dispatchers.Main) {
-                    Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
+                    UiFeedback.show(requireContext(), msg)
                     parentFragmentManager.popBackStack()
                 }
             }

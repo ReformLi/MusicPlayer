@@ -4,13 +4,13 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.hpu.musicplayer.R
 import com.hpu.musicplayer.databinding.DialogPlayQueueBinding
 import com.hpu.musicplayer.service.PlayMode
@@ -18,6 +18,7 @@ import com.hpu.musicplayer.ui.adapter.QueueDialogAdapter
 import com.hpu.musicplayer.viewmodel.PlayerViewModel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import com.hpu.musicplayer.utils.UiFeedback
 
 class PlayQueueDialogFragment : DialogFragment() {
 
@@ -95,17 +96,9 @@ class PlayQueueDialogFragment : DialogFragment() {
                 val songs = playerViewModel.allSongs.first()
                 if (songs.isNotEmpty()) {
                     playerViewModel.setPlaylist(songs)
-                    android.widget.Toast.makeText(
-                        requireContext(),
-                        "已重新加载 ${songs.size} 首歌曲",
-                        android.widget.Toast.LENGTH_SHORT
-                    ).show()
+                    UiFeedback.show(requireContext(), "已重新加载 ${songs.size} 首歌曲")
                 } else {
-                    android.widget.Toast.makeText(
-                        requireContext(),
-                        "数据库中没有歌曲",
-                        android.widget.Toast.LENGTH_SHORT
-                    ).show()
+                    UiFeedback.show(requireContext(), "数据库中没有歌曲")
                 }
             }
         }
@@ -113,7 +106,8 @@ class PlayQueueDialogFragment : DialogFragment() {
         // 清空列表
         binding.tvClearAll.setOnClickListener {
             // 确认后清空播放队列
-            AlertDialog.Builder(requireContext())
+            MaterialAlertDialogBuilder(requireContext())
+                .setIcon(R.drawable.ic_clear)
                 .setTitle("清空播放队列")
                 .setMessage("确定要清空所有歌曲吗？")
                 .setPositiveButton("确定") { _, _ ->
@@ -171,7 +165,8 @@ class PlayQueueDialogFragment : DialogFragment() {
         // TOCTOU 防护：确认弹窗期间列表可能被其他入口修改（通知栏操作、其他页面等），
         // 先解析出 song id，确认时刻按 id 重新定位，避免 index 漂移删错歌
         val songId = playerViewModel.playlist.value.getOrNull(index)?.id ?: return
-        AlertDialog.Builder(requireContext())
+        MaterialAlertDialogBuilder(requireContext())
+            .setIcon(R.drawable.ic_delete)
             .setTitle("删除歌曲")
             .setMessage("确定要从播放队列中删除这首歌曲吗？")
             .setPositiveButton("确定") { _, _ ->

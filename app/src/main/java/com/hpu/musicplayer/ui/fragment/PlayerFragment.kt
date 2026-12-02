@@ -528,7 +528,6 @@ class PlayerFragment : Fragment() {
         val dialog = MaterialAlertDialogBuilder(requireContext())
             .setView(dialogView.root)
             .create()
-        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
 
         dialogView.btnFontCancel.setOnClickListener {
             lyricAdapter.updateFontSize(currentSize)
@@ -564,7 +563,6 @@ class PlayerFragment : Fragment() {
         val dialog = MaterialAlertDialogBuilder(requireContext())
             .setView(dialogView.root)
             .create()
-        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
         // 弹窗展示期间暂停 updateUI 的歌词高亮/滚动，否则 100ms 进度回调会覆盖实时预览
         isOffsetDialogVisible = true
         dialog.setOnDismissListener { isOffsetDialogVisible = false }
@@ -591,7 +589,6 @@ class PlayerFragment : Fragment() {
         val dialog = MaterialAlertDialogBuilder(requireContext())
             .setView(dialogView.root)
             .create()
-        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
 
         val optionMap = mapOf(
             dialogView.option15 to 15,

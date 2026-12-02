@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 弹出菜单背景：暖色 surface + 12dp 圆角 + 0.5dp 描边
+     替换 Material 基线的 m3_popupmenu_background_overlay（4dp 直角 + 基线容器色） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="?attr/colorSurface" />
+    <corners android:radius="12dp" />
+    <stroke
+        android:width="0.5dp"
+        android:color="?attr/colorOutlineVariant" />
+    <padding
+        android:top="8dp"
+        android:bottom="8dp" />
+</shape>

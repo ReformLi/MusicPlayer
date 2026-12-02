@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 全屏卡片式弹框（歌曲信息 / 缓存管理 / 播放队列 / 排行榜）
+         透明全屏窗口 + 遮罩，内容由 MaterialCardView 承载 -->
     <style name="QueueDialogTheme" parent="Theme.HpuMusicPlayer">
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowIsFloating">false</item>
@@ -7,5 +9,90 @@
         <item name="android:backgroundDimAmount">0.5</item>
         <item name="android:windowContentOverlay">@null</item>
         <item name="android:windowCloseOnTouchOutside">true</item>
+        <!-- 与其余弹框共用同一套进出场动效 -->
+        <item name="android:windowAnimationStyle">@style/DialogAnimation</item>
+    </style>
+
+    <!-- ============================================================
+         统一弹框底座（暖韵 v3.0）
+         规范：容器 24dp 圆角 / 4dp elevation / colorSurface / 0.5 遮罩 /
+               scale_in + scale_and_fade_out 动效 / 按钮全圆角
+         ============================================================ -->
+
+    <!-- 对话框容器形状：24dp（Material 基线为 28dp） -->
+    <style name="ShapeAppearance.HpuMusicPlayer.Dialog" parent="ShapeAppearance.Material3.Corner.ExtraLarge">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">24dp</item>
+    </style>
+
+    <!-- M3 对话框样式：容器色跟随 colorSurface，与自定义卡片弹框完全一致 -->
+    <style name="MaterialAlertDialog.HpuMusicPlayer" parent="MaterialAlertDialog.Material3">
+        <item name="backgroundTint">?attr/colorSurface</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.HpuMusicPlayer.Dialog</item>
+    </style>
+
+    <!-- 对话框标题：TitleLarge（22sp / 字重 500），与页面标题层级一致 -->
+    <style name="MaterialAlertDialog.HpuMusicPlayer.Title.Text" parent="MaterialAlertDialog.Material3.Title.Text">
+        <item name="android:textAppearance">@style/TextAppearance.HpuMusicPlayer.TitleLarge</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <!-- 对话框正文：BodyMedium + 次级文字色 -->
+    <style name="MaterialAlertDialog.HpuMusicPlayer.Body.Text" parent="MaterialAlertDialog.Material3.Body.Text">
+        <item name="android:textAppearance">@style/TextAppearance.HpuMusicPlayer.BodyMedium</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <!-- 对话框标题图标：32dp 主色，与应用内自定义弹框头部图标一致 -->
+    <style name="MaterialAlertDialog.HpuMusicPlayer.Title.Icon" parent="MaterialAlertDialog.Material3.Title.Icon">
+        <item name="android:layout_width">32dp</item>
+        <item name="android:layout_height">32dp</item>
+        <item name="android:layout_marginEnd">12dp</item>
+        <item name="android:layout_marginRight">12dp</item>
+        <item name="android:tint">?attr/colorPrimary</item>
+    </style>
+
+    <!-- MaterialAlertDialogBuilder 主题叠加层（materialAlertDialogTheme 入口） -->
+    <style name="ThemeOverlay.HpuMusicPlayer.MaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="alertDialogStyle">@style/MaterialAlertDialog.HpuMusicPlayer</item>
+        <item name="materialAlertDialogTitleTextStyle">@style/MaterialAlertDialog.HpuMusicPlayer.Title.Text</item>
+        <item name="materialAlertDialogBodyTextStyle">@style/MaterialAlertDialog.HpuMusicPlayer.Body.Text</item>
+        <item name="materialAlertDialogTitleIconStyle">@style/MaterialAlertDialog.HpuMusicPlayer.Title.Icon</item>
+        <item name="android:windowElevation">4dp</item>
+        <item name="android:backgroundDimAmount">0.5</item>
+        <item name="android:windowAnimationStyle">@style/DialogAnimation</item>
+    </style>
+
+    <!-- AppCompat / 平台 AlertDialog 主题叠加层（alertDialogTheme 入口） -->
+    <style name="ThemeOverlay.HpuMusicPlayer.Dialog.Alert" parent="ThemeOverlay.Material3.Dialog.Alert">
+        <item name="android:windowElevation">4dp</item>
+        <item name="android:backgroundDimAmount">0.5</item>
+        <item name="android:windowAnimationStyle">@style/DialogAnimation</item>
+    </style>
+
+    <!-- ============================================================
+         统一轻提示（Snackbar）
+         与应用内卡片 / 弹出菜单同一视觉语言：暖色 surface + 12dp 圆角 + 4dp elevation
+         ============================================================ -->
+    <style name="ShapeAppearance.HpuMusicPlayer.Snackbar" parent="ShapeAppearance.Material3.Corner.Medium">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <style name="Widget.HpuMusicPlayer.Snackbar" parent="Widget.Material3.Snackbar">
+        <item name="backgroundTint">?attr/colorSurface</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.HpuMusicPlayer.Snackbar</item>
+        <item name="elevation">4dp</item>
+        <item name="strokeWidth">0.5dp</item>
+        <item name="strokeColor">?attr/colorOutlineVariant</item>
+    </style>
+
+    <style name="Widget.HpuMusicPlayer.Snackbar.TextView" parent="Widget.Material3.Snackbar.TextView">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:alpha">1.0</item>
+    </style>
+
+    <style name="Widget.HpuMusicPlayer.Snackbar.Button" parent="Widget.Material3.Button.TextButton.Snackbar">
+        <item name="android:textColor">?attr/colorPrimary</item>
     </style>
 </resources>

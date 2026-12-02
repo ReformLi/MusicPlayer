@@ -27,6 +27,25 @@
         <item name="colorSurfaceVariant">@color/surface_variant_warm</item>
         <item name="colorOnSurfaceVariant">@color/text_secondary_warm</item>
 
+        <!-- Surface 容器色阶（Material 3 令牌）
+             缺失时 Material 会回落到基线紫色（#ECE6F0 / #F3EDF7），
+             渗入弹出菜单、M3 对话框容器等组件，与暖米白主题冲突 -->
+        <item name="colorSurfaceContainerLowest">@color/surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/surface_container_highest</item>
+        <item name="colorSurfaceBright">@color/surface_bright</item>
+        <item name="colorSurfaceDim">@color/surface_dim</item>
+        <item name="colorSurfaceInverse">@color/surface_inverse</item>
+        <item name="colorOnSurfaceInverse">@color/on_surface_inverse</item>
+
+        <!-- Tertiary: 鼠尾草绿深化（Material 3 令牌） -->
+        <item name="colorTertiary">@color/tertiary_sage</item>
+        <item name="colorOnTertiary">@color/white</item>
+        <item name="colorTertiaryContainer">@color/tertiary_container_sage</item>
+        <item name="colorOnTertiaryContainer">@color/on_tertiary_container_sage</item>
+
         <!-- Error -->
         <item name="colorError">@color/error_warm</item>
         <item name="colorOnError">@color/white</item>
@@ -80,6 +99,24 @@
         <item name="android:windowExitTransition">@android:transition/fade</item>
         <item name="android:windowSharedElementEnterTransition">@android:transition/move</item>
         <item name="android:windowSharedElementExitTransition">@android:transition/move</item>
+
+        <!-- ============ 统一弹框底座 ============
+             三套 AlertDialog 实现（Material / AppCompat / 平台）全部指向同一主题，
+             保证容器圆角、elevation、遮罩浓度、进出场动效完全一致 -->
+        <!-- MaterialAlertDialogBuilder 专用入口（materialAlertDialogTheme） -->
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.HpuMusicPlayer.MaterialAlertDialog</item>
+        <!-- AppCompat AlertDialog.Builder 入口（alertDialogTheme） -->
+        <item name="alertDialogTheme">@style/ThemeOverlay.HpuMusicPlayer.Dialog.Alert</item>
+        <!-- 平台 android.app.AlertDialog 入口 -->
+        <item name="android:alertDialogTheme">@style/ThemeOverlay.HpuMusicPlayer.Dialog.Alert</item>
+
+        <!-- 弹出菜单容器：自定义暖色背景（默认 Material 基线为 4dp 直角 + 容器色） -->
+        <item name="popupMenuBackground">@drawable/bg_popup_menu</item>
+
+        <!-- 统一轻提示（Snackbar）样式 -->
+        <item name="snackbarStyle">@style/Widget.HpuMusicPlayer.Snackbar</item>
+        <item name="snackbarTextViewStyle">@style/Widget.HpuMusicPlayer.Snackbar.TextView</item>
+        <item name="snackbarButtonStyle">@style/Widget.HpuMusicPlayer.Snackbar.Button</item>
     </style>
 
     <!-- Shape appearances (unchanged) -->
@@ -180,11 +217,16 @@
         <item name="cornerSize">24dp</item>
     </style>
 
-    <!-- Popup menu theme -->
-    <style name="Theme.HpuMusicPlayer.PopupMenu" parent="ThemeOverlay.AppCompat.Dark">
-        <item name="android:colorBackground">@color/surface_card</item>
-        <item name="android:textColorPrimary">@color/text_primary_warm</item>
-        <item name="android:textColorSecondary">@color/text_secondary_warm</item>
+    <!-- Popup menu theme
+         原 parent 为 ThemeOverlay.AppCompat.Dark（强制深色前景），
+         改为中性叠加层并全部走主题属性，深浅色自动适配 -->
+    <style name="Theme.HpuMusicPlayer.PopupMenu" parent="ThemeOverlay.AppCompat">
+        <item name="android:colorBackground">?attr/colorSurface</item>
+        <item name="android:textColorPrimary">?attr/colorOnSurface</item>
+        <item name="android:textColorSecondary">?attr/colorOnSurfaceVariant</item>
+        <item name="android:textColorHint">?attr/colorOnSurfaceVariant</item>
+        <item name="colorControlNormal">?attr/colorOnSurfaceVariant</item>
+        <item name="popupMenuBackground">@drawable/bg_popup_menu</item>
     </style>
 
     <!-- Dialog Animation -->

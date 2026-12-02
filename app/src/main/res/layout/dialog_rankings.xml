@@ -47,8 +47,8 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="0dp"
             android:layout_height="0dp"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="6dp"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="4dp"
             app:strokeWidth="0dp"
             app:cardBackgroundColor="?attr/colorSurface"
             app:layout_constraintStart_toStartOf="@id/guidelineStart"
@@ -63,15 +63,23 @@
                 android:layout_height="match_parent"
                 android:orientation="vertical">
 
-                <!-- 标题栏 -->
+                <!-- 标题栏：32dp 图标 + TitleLarge 标题（与应用内其它弹框一致） -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:gravity="center_vertical"
-                    android:paddingHorizontal="16dp"
-                    android:paddingTop="12dp"
-                    android:paddingBottom="8dp">
+                    android:paddingHorizontal="24dp"
+                    android:paddingTop="24dp"
+                    android:paddingBottom="16dp">
+
+                    <ImageView
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginEnd="12dp"
+                        android:src="@drawable/ic_leaderboard"
+                        app:tint="?attr/colorPrimary"
+                        android:contentDescription="排行榜" />
 
                     <TextView
                         android:id="@+id/tvRankTitle"
@@ -79,9 +87,8 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="排行榜 · 最近一周"
-                        android:textSize="18sp"
-                        android:textColor="?attr/colorOnSurface"
-                        android:textStyle="bold" />
+                        android:textAppearance="@style/TextAppearance.HpuMusicPlayer.TitleLarge"
+                        android:textColor="?attr/colorOnSurface" />
 
                     <ImageView
                         android:id="@+id/btnRankClose"
@@ -94,12 +101,18 @@
                         android:contentDescription="关闭" />
                 </LinearLayout>
 
+                <!-- 分隔线 -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="0.5dp"
+                    android:background="?attr/colorOutlineVariant" />
+
                 <!-- 排序方式下拉选择器 -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:paddingHorizontal="16dp"
+                    android:paddingHorizontal="24dp"
                     android:paddingBottom="12dp"
                     android:gravity="center_vertical">
 
@@ -146,7 +159,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
                     android:layout_weight="1"
-                    android:padding="4dp"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="4dp"
                     android:clipToPadding="false" />
 
                 <TextView

@@ -47,8 +47,8 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="0dp"
             android:layout_height="0dp"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="6dp"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="4dp"
             app:strokeWidth="0dp"
             app:cardBackgroundColor="?attr/colorSurface"
             app:layout_constraintStart_toStartOf="@id/guidelineStart"
@@ -62,9 +62,51 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:padding="24dp">
 
-                <!-- 标题栏 -->
+                <!-- 标题栏：32dp 图标 + TitleLarge 标题（与应用内其它弹框一致） -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="16dp">
+
+                    <ImageView
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginEnd="12dp"
+                        android:src="@drawable/ic_queue_music"
+                        app:tint="?attr/colorPrimary"
+                        android:contentDescription="播放队列" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="播放队列"
+                        android:textAppearance="@style/TextAppearance.HpuMusicPlayer.TitleLarge"
+                        android:textColor="?attr/colorOnSurface" />
+
+                    <TextView
+                        android:id="@+id/tvSongCount"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="8dp"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:textAppearance="@style/TextAppearance.HpuMusicPlayer.BodyMedium"
+                        android:textColor="?attr/colorOnSurfaceVariant" />
+                </LinearLayout>
+
+                <!-- 分隔线 -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="0.5dp"
+                    android:layout_marginBottom="16dp"
+                    android:background="?attr/colorOutlineVariant" />
+
+                <!-- 操作栏：播放模式 + 重新加载 / 清空 -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -74,9 +116,8 @@
 
                     <LinearLayout
                         android:id="@+id/layoutMode"
-                        android:layout_width="0dp"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
                         android:orientation="horizontal"
                         android:gravity="center_vertical">
 
@@ -95,35 +136,30 @@
                             android:textAppearance="@style/TextAppearance.HpuMusicPlayer.TitleMedium"
                             android:textColor="?attr/colorOnSurface"
                             android:layout_marginStart="8dp" />
-
-                    <TextView
-                        android:id="@+id/tvSongCount"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:maxLines="1"
-                        android:ellipsize="end"
-                        android:textAppearance="@style/TextAppearance.HpuMusicPlayer.BodyMedium"
-                        android:textColor="?attr/colorOnSurfaceVariant" />
                     </LinearLayout>
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/tvReloadAll"
-                    style="@style/Widget.Material3.Button.TextButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="重新加载全部"
-                    android:textColor="?attr/colorPrimary"
-                    app:cornerRadius="20dp" />
+                    <Space
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/tvClearAll"
-                    style="@style/Widget.Material3.Button.TextButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="清空"
-                    android:textColor="?attr/colorError"
-                    app:cornerRadius="20dp" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/tvReloadAll"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="重新加载全部"
+                        android:textColor="?attr/colorPrimary"
+                        app:cornerRadius="24dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/tvClearAll"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="清空"
+                        android:textColor="?attr/colorError"
+                        app:cornerRadius="24dp" />
                 </LinearLayout>
 
                 <!-- 歌曲列表 -->
@@ -143,7 +179,7 @@
                     android:layout_marginTop="16dp"
                     android:text="关闭"
                     android:textColor="?attr/colorOnSurface"
-                    app:cornerRadius="16dp" />
+                    app:cornerRadius="24dp" />
 
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>

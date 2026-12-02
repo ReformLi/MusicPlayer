@@ -250,11 +250,11 @@ class HistoryFragment : Fragment() {
 
     private fun showRankingDialog() {
         val dialogBinding = DialogRankingsBinding.inflate(layoutInflater)
-        val dialog = Dialog(requireContext())
+        // 复用统一的全屏卡片式弹框主题（透明窗口 + 0.5 遮罩 + scale_in 动效）
+        val dialog = Dialog(requireContext(), R.style.QueueDialogTheme)
         dialog.setContentView(dialogBinding.root)
         dialog.window?.apply {
             setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
-            setBackgroundDrawableResource(android.R.color.transparent)
         }
 
         val rankAdapter = RankAdapter(sortByDuration = false)
