@@ -18,8 +18,8 @@
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            android:background="?attr/colorSurface"
+            android:layout_height="44dp"
+            android:background="?android:attr/colorBackground"
             android:elevation="4dp"
             app:titleTextColor="?attr/colorOnSurface"
             app:titleCentered="false" />
@@ -29,7 +29,7 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:background="?attr/colorSurface"
+            android:background="?android:attr/colorBackground"
             android:fitsSystemWindows="false">
 
             <androidx.fragment.app.FragmentContainerView

@@ -12,6 +12,8 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.GravityCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavController
@@ -88,6 +90,26 @@ class MainActivity : AppCompatActivity() {
 
         val navigationView: NavigationView = binding.navView
         navigationView.setupWithNavController(navController)
+
+        // 侧边栏 Header 让出状态栏高度：DrawerLayout 的 fitsSystemWindows 只对内容区（content view）
+        // 生效，不会给 NavigationView 内部的 header 让空（NavigationMenuPresenter 仅在无 header 时
+        // 才给菜单加顶部 padding）。这里显式给 header 设置 paddingTop。挂在 decorView 上确保能拿到 inset。
+        ViewCompat.setOnApplyWindowInsetsListener(window.decorView) { _, insets ->
+            val statusBarHeight =
+                insets.getInsetsIgnoringVisibility(WindowInsetsCompat.Type.statusBars()).top
+            if (navigationView.headerCount > 0) {
+                val header = navigationView.getHeaderView(0)
+                if (header.paddingTop != statusBarHeight) {
+                    header.setPadding(
+                        header.paddingLeft,
+                        statusBarHeight,
+                        header.paddingRight,
+                        header.paddingBottom
+                    )
+                }
+            }
+            insets
+        }
 
         // 侧边栏点击处理
         binding.navView.setNavigationItemSelectedListener { menuItem ->

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 侧边栏 Header：自定义图片背景（centerCrop 不变形）+ 左对齐排版 + 淡遮罩保证文字可读 -->
+<!-- 侧边栏 Header：自定义图片背景（centerCrop 不变形）+ 左对齐排版 + 淡遮罩保证文字可读
+     状态栏让空由 MainActivity 代码通过 setOnApplyWindowInsetsListener 显式设置 paddingTop 完成 -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"

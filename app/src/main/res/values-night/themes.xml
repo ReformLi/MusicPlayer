@@ -6,6 +6,10 @@
         <item name="colorPrimaryContainer">#5C3426</item>
         <item name="colorOnPrimaryContainer">#FFE0D0</item>
 
+        <!-- colorPrimaryDark：DrawerLayout 在 edge-to-edge 下用它绘制状态栏背景（非 statusBarColor），
+             必须设为背景色，否则状态栏会显示成 colorPrimary 的橙红色，与帮助/关于页不一致 -->
+        <item name="colorPrimaryDark">@color/dark_background</item>
+
         <!-- Secondary: 浅鼠尾草绿 -->
         <item name="colorSecondary">#90AE9C</item>
         <item name="colorOnSecondary">#0F2419</item>
@@ -35,6 +39,9 @@
         <!-- Status bar -->
         <item name="android:statusBarColor">@color/dark_background</item>
         <item name="android:navigationBarColor">@color/dark_background</item>
+        <!-- Android 15+ 强制 edge-to-edge 的官方退出口：恢复主题 statusBarColor 生效，
+             所有页面状态栏统一为暖棕黑背景，与内容区背景一致，行为与 Android 14 一致 -->
+        <item name="android:windowOptOutEdgeToEdgeEnforcement" tools:targetApi="35">true</item>
         <item name="android:windowLightStatusBar">false</item>
 
         <!-- Component accent -->
