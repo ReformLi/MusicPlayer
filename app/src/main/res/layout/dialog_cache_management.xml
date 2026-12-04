@@ -11,13 +11,13 @@
         android:layout_height="match_parent"
         android:background="@android:color/transparent">
 
-        <!-- 左侧引导线：屏幕宽度的15% -->
+        <!-- 左侧引导线：与其他卡片式弹框一致（5%） -->
         <androidx.constraintlayout.widget.Guideline
             android:id="@+id/guidelineStart"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            app:layout_constraintGuide_percent="0.15" />
+            app:layout_constraintGuide_percent="0.05" />
 
         <!-- 右侧引导线 -->
         <androidx.constraintlayout.widget.Guideline
@@ -25,43 +25,28 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            app:layout_constraintGuide_percent="0.85" />
+            app:layout_constraintGuide_percent="0.95" />
 
-        <!-- 顶部引导线：屏幕高度的25% -->
-        <androidx.constraintlayout.widget.Guideline
-            android:id="@+id/guidelineTop"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            app:layout_constraintGuide_percent="0.25" />
-
-        <!-- 底部引导线：屏幕高度的15% -->
-        <androidx.constraintlayout.widget.Guideline
-            android:id="@+id/guidelineBottom"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            app:layout_constraintGuide_percent="0.72" />
-
-        <!-- 弹框主体 -->
+        <!-- 弹框主体：高度由内容决定（wrap_content）并垂直居中，
+             避免固定比例高度装不下内容时把底部按钮裁掉 -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/dialogContent"
             android:layout_width="0dp"
-            android:layout_height="0dp"
+            android:layout_height="wrap_content"
             app:cardCornerRadius="24dp"
             app:cardElevation="4dp"
             app:strokeWidth="0dp"
             app:cardBackgroundColor="?attr/colorSurface"
             app:layout_constraintStart_toStartOf="@id/guidelineStart"
             app:layout_constraintEnd_toEndOf="@id/guidelineEnd"
-            app:layout_constraintTop_toTopOf="@id/guidelineTop"
-            app:layout_constraintBottom_toBottomOf="@id/guidelineBottom"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
             android:clickable="true"
             android:focusable="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:padding="24dp">
 
@@ -135,8 +120,7 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:layout_marginBottom="16dp">
+                    android:orientation="vertical">
 
                     <!-- 清除缓存按钮 -->
                     <com.google.android.material.button.MaterialButton
@@ -152,18 +136,12 @@
                         app:icon="@drawable/ic_delete"
                         app:iconGravity="textStart" />
 
-                    <!-- 分隔空隙 -->
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="8dp" />
-
                     <!-- 关闭按钮 -->
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/tvClose"
                         style="@style/Widget.Material3.Button.OutlinedButton"
                         android:layout_width="match_parent"
                         android:layout_height="48dp"
-                        android:layout_marginTop="5dp"
                         android:text="关闭"
                         app:cornerRadius="24dp" />
                 </LinearLayout>

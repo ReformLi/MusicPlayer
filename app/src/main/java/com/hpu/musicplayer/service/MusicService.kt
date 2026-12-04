@@ -18,6 +18,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
 import android.util.Log
+import android.widget.Toast
 import androidx.core.app.NotificationCompat
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
@@ -43,7 +44,6 @@ import com.hpu.musicplayer.data.repository.MusicRepository
 import com.hpu.musicplayer.utils.AudioTranscoder
 import com.hpu.musicplayer.utils.ScanManager
 import com.hpu.musicplayer.utils.SettingsPreferences
-import com.hpu.musicplayer.utils.UiFeedback
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -1778,7 +1778,7 @@ class MusicService : MediaSessionService() {
 
     private fun showToast(msg: String) {
         Handler(Looper.getMainLooper()).post {
-            UiFeedback.show(this, msg)
+            Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
         }
     }
 }

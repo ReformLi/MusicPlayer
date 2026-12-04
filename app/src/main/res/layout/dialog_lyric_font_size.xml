@@ -17,8 +17,8 @@
         android:paddingBottom="16dp">
 
         <ImageView
-            android:layout_width="24dp"
-            android:layout_height="24dp"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
             android:src="@drawable/ic_format_size"
             app:tint="?attr/colorPrimary"
             android:contentDescription="字体大小" />

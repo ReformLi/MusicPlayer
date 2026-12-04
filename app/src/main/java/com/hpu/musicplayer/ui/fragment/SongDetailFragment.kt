@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -16,7 +17,6 @@ import com.hpu.musicplayer.data.AppDatabase
 import com.hpu.musicplayer.data.Song
 import com.hpu.musicplayer.databinding.FragmentSongDetailBinding
 import com.hpu.musicplayer.utils.CoverMigration
-import com.hpu.musicplayer.utils.UiFeedback
 import com.hpu.musicplayer.viewmodel.PlayerViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -140,7 +140,7 @@ class SongDetailFragment : Fragment() {
                     binding.tvCoverPath.text = "封面: $savedPath"
                 }
             } else {
-                UiFeedback.show(context, "保存封面失败")
+                Toast.makeText(context, "保存封面失败", Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -173,7 +173,7 @@ class SongDetailFragment : Fragment() {
                     binding.tvLrcPath.text = "歌词: $savedPath"
                 }
             } else {
-                UiFeedback.show(context, "保存歌词失败")
+                Toast.makeText(context, "保存歌词失败", Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -195,7 +195,7 @@ class SongDetailFragment : Fragment() {
 
         lifecycleScope.launch {
             playerViewModel.updateSong(song)
-            UiFeedback.show(requireContext(), "保存成功")
+            Toast.makeText(requireContext(), "保存成功", Toast.LENGTH_SHORT).show()
             parentFragmentManager.popBackStack()
         }
     }

@@ -5,7 +5,7 @@
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:paddingHorizontal="0dp"
-    android:paddingBottom="8dp"
+    android:paddingBottom="16dp"
 >
 
     <!-- 标题栏 -->
@@ -19,8 +19,8 @@
         android:paddingBottom="16dp">
 
         <ImageView
-            android:layout_width="24dp"
-            android:layout_height="24dp"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
             android:src="@drawable/ic_timer"
             app:tint="?attr/colorPrimary"
             android:contentDescription="定时" />

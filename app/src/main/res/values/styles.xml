@@ -65,6 +65,7 @@
 
     <!-- AppCompat / 平台 AlertDialog 主题叠加层（alertDialogTheme 入口） -->
     <style name="ThemeOverlay.HpuMusicPlayer.Dialog.Alert" parent="ThemeOverlay.Material3.Dialog.Alert">
+        <item name="alertDialogStyle">@style/MaterialAlertDialog.HpuMusicPlayer</item>
         <item name="android:windowElevation">4dp</item>
         <item name="android:backgroundDimAmount">0.5</item>
         <item name="android:windowAnimationStyle">@style/DialogAnimation</item>
@@ -80,11 +81,9 @@
     </style>
 
     <style name="Widget.HpuMusicPlayer.Snackbar" parent="Widget.Material3.Snackbar">
-        <item name="backgroundTint">?attr/colorSurface</item>
+        <item name="backgroundTint">?attr/colorSurfaceContainerHigh</item>
         <item name="shapeAppearance">@style/ShapeAppearance.HpuMusicPlayer.Snackbar</item>
         <item name="elevation">4dp</item>
-        <item name="strokeWidth">0.5dp</item>
-        <item name="strokeColor">?attr/colorOutlineVariant</item>
     </style>
 
     <style name="Widget.HpuMusicPlayer.Snackbar.TextView" parent="Widget.Material3.Snackbar.TextView">

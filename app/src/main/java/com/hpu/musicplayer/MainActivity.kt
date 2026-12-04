@@ -34,7 +34,6 @@ import com.hpu.musicplayer.service.PlayerData
 import com.hpu.musicplayer.utils.Permissions
 import com.hpu.musicplayer.utils.SettingsPreferences
 import com.hpu.musicplayer.utils.ThemeHelper
-import com.hpu.musicplayer.utils.UiFeedback
 import com.hpu.musicplayer.viewmodel.PlayerViewModel
 import kotlinx.coroutines.launch
 import java.io.File
@@ -77,7 +76,7 @@ class MainActivity : AppCompatActivity() {
         val navHostFragment =
             supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment?
         if (navHostFragment == null) {
-            UiFeedback.show(this, "NavHostFragment is null! Check layout.", Toast.LENGTH_LONG)
+            Toast.makeText(this, "NavHostFragment is null! Check layout.", Toast.LENGTH_LONG).show()
             return
         }
         navController = navHostFragment.navController
@@ -171,7 +170,7 @@ class MainActivity : AppCompatActivity() {
                     if (now - lastBackPressTime < 2000) {
                         finish()
                     } else {
-                        UiFeedback.show(this@MainActivity, "再按一次返回桌面")
+                        Toast.makeText(this@MainActivity, "再按一次返回桌面", Toast.LENGTH_SHORT).show()
                         lastBackPressTime = now
                     }
                 } else {
@@ -332,9 +331,9 @@ class MainActivity : AppCompatActivity() {
 
                 restorePlaybackState()
 
-                UiFeedback.show(this@MainActivity, "初始化完成")
+                Toast.makeText(this@MainActivity, "初始化完成", Toast.LENGTH_SHORT).show()
             } catch (e: Exception) {
-                UiFeedback.show(this@MainActivity, "初始化失败: ${e.message}", Toast.LENGTH_LONG)
+                Toast.makeText(this@MainActivity, "初始化失败: ${e.message}", Toast.LENGTH_LONG).show()
             }
         }
     }
@@ -382,7 +381,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showPermissionDeniedMessage() {
-        UiFeedback.show(this, "需要存储权限才能播放本地音乐", Toast.LENGTH_LONG)
+        Toast.makeText(
+            this,
+            "需要存储权限才能播放本地音乐",
+            Toast.LENGTH_LONG
+        ).show()
     }
 
     private fun applyTheme() {

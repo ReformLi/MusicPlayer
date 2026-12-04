@@ -30,7 +30,6 @@ import com.hpu.musicplayer.utils.CoverMigration
 import com.hpu.musicplayer.utils.SettingsPreferences
 import com.hpu.musicplayer.utils.ThemeChangeManager
 import com.hpu.musicplayer.utils.ThemeHelper
-import com.hpu.musicplayer.utils.UiFeedback
 import com.hpu.musicplayer.viewmodel.PlayerViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -54,7 +53,7 @@ class SettingsFragment : Fragment() {
         } else {
             // 用户拒绝，回弹开关并提示
             binding.switchNotificationControl.isChecked = false
-            UiFeedback.show(requireContext(), "需要通知权限才能启用控制")
+            Toast.makeText(requireContext(), "需要通知权限才能启用控制", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -155,14 +154,14 @@ class SettingsFragment : Fragment() {
     // 启用通知的具体逻辑（仅保存偏好，不再控制服务）
     private fun enableNotification() {
         SettingsPreferences.setNotificationControlEnabled(requireContext(), true)
-        UiFeedback.show(requireContext(), "通知偏好已保存（新版本中通知始终显示）")
+        Toast.makeText(requireContext(), "通知偏好已保存（新版本中通知始终显示）", Toast.LENGTH_SHORT).show()
         // 可选：刷新一下通知（新版自动管理，无需手动调用）
     }
 
     // 禁用通知的具体逻辑（仅保存偏好）
     private fun disableNotification() {
         SettingsPreferences.setNotificationControlEnabled(requireContext(), false)
-        UiFeedback.show(requireContext(), "通知偏好已保存（通知仍会显示，请关闭系统通知权限以彻底隐藏）")
+        Toast.makeText(requireContext(), "通知偏好已保存（通知仍会显示，请关闭系统通知权限以彻底隐藏）", Toast.LENGTH_SHORT).show()
     }
 
     private fun setupThemeSwitch() {
@@ -222,12 +221,15 @@ class SettingsFragment : Fragment() {
                     // 通知主题变化
                     ThemeChangeManager.notifyThemeChanged(themeMode)
 
+                    // 先关闭弹框再重建 Activity：否则对话框窗口还挂在即将销毁的 Activity 上，
+                    // 重建瞬间存在残留/闪烁与 BadToken 风险
+                    dialog.dismiss()
+
                     applyThemeAndRecreate(themeMode)
                 } else {
-                    UiFeedback.show(requireContext(), R.string.invalid_theme)
+                    Toast.makeText(requireContext(), R.string.invalid_theme, Toast.LENGTH_SHORT).show()
+                    dialog.dismiss()
                 }
-
-                dialog.dismiss()
             }
             .setNegativeButton(android.R.string.cancel, null)
             .setPositiveButton("确定") { dialog, _ ->
@@ -240,7 +242,7 @@ class SettingsFragment : Fragment() {
         // 应用主题模式到应用委托
         ThemeHelper.applyThemeMode(themeMode)
 
-        UiFeedback.show(requireContext(), R.string.theme_changed)
+        Toast.makeText(requireContext(), R.string.theme_changed, Toast.LENGTH_SHORT).show()
 
         // 立即更新UI文本显示
         updateThemeSwitchText()
@@ -278,7 +280,7 @@ class SettingsFragment : Fragment() {
             val intent = Intent(requireContext(), MusicService::class.java)
             requireContext().startService(intent)
 
-            UiFeedback.show(requireContext(), "歌曲库已重置，请重新扫描歌曲", Toast.LENGTH_LONG)
+            Toast.makeText(requireContext(), "歌曲库已重置，请重新扫描歌曲", Toast.LENGTH_LONG).show()
         }
     }
 

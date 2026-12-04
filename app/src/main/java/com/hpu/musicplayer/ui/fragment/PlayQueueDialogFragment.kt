@@ -18,7 +18,6 @@ import com.hpu.musicplayer.ui.adapter.QueueDialogAdapter
 import com.hpu.musicplayer.viewmodel.PlayerViewModel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import com.hpu.musicplayer.utils.UiFeedback
 
 class PlayQueueDialogFragment : DialogFragment() {
 
@@ -96,9 +95,17 @@ class PlayQueueDialogFragment : DialogFragment() {
                 val songs = playerViewModel.allSongs.first()
                 if (songs.isNotEmpty()) {
                     playerViewModel.setPlaylist(songs)
-                    UiFeedback.show(requireContext(), "已重新加载 ${songs.size} 首歌曲")
+                    android.widget.Toast.makeText(
+                        requireContext(),
+                        "已重新加载 ${songs.size} 首歌曲",
+                        android.widget.Toast.LENGTH_SHORT
+                    ).show()
                 } else {
-                    UiFeedback.show(requireContext(), "数据库中没有歌曲")
+                    android.widget.Toast.makeText(
+                        requireContext(),
+                        "数据库中没有歌曲",
+                        android.widget.Toast.LENGTH_SHORT
+                    ).show()
                 }
             }
         }
